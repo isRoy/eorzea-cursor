@@ -1,0 +1,29 @@
+appId: io.eorzeacursor.desktop
+productName: Eorzea Cursor
+copyright: © 2026 Eorzea Cursor Contributors (FFXIV Fan Creation)
+npmRebuild: false
+directories:
+  output: release
+files:
+  - dist/**/*
+  - package.json
+extraResources:
+  - from: ../web/dist
+    to: web-dist
+  - from: assets
+    to: assets
+asar: true
+asarUnpack:
+  - "**/node_modules/uiohook-napi/**"
+  - "**/node_modules/koffi/**"
+  - "**/node_modules/@koromix/**"
+  - "**/*.node"
+win:
+  target:
+    - target: portable
+      arch:
+        - x64
+  icon: assets/icon.ico
+  artifactName: Eorzea-Cursor-${version}-win-x64-portable.${ext}
+portable:
+  artifactName: Eorzea-Cursor-${version}-win-x64-portable.${ext}

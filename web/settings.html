@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <title>Eorzea Cursor · 设置</title>
+    <link rel="stylesheet" href="./src/ui/settings.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <div class="brand">
+          <div class="brand-emblem" aria-hidden="true">
+            <img src="./src/assets/yan-emblem.png" width="38" height="38" alt="" />
+          </div>
+          <div class="brand-copy">
+            <h1>Eorzea Cursor</h1>
+            <div class="brand-meta">
+              <span class="chip">M6S 零式羊</span>
+              <span id="live-status" class="status-pill" role="status" aria-live="polite">无害待机中</span>
+            </div>
+          </div>
+        </div>
+        <button id="btn-pause" type="button" class="pill-btn" aria-pressed="false">
+          <span id="btn-pause-label">暂停</span>
+        </button>
+      </header>
+
+      <main class="content">
+        <!-- Appearance & Skin -->
+        <section class="card" aria-labelledby="sec-appearance">
+          <div class="card-header">
+            <h2 id="sec-appearance">外观与手感</h2>
+          </div>
+
+          <fieldset class="fieldset">
+            <legend>羊羊皮肤</legend>
+            <div id="skin-group" class="skin-grid"></div>
+          </fieldset>
+
+          <div class="slider-stack">
+            <div class="slider-item">
+              <div class="slider-head">
+                <label for="opt-scale">体型缩放</label>
+                <output id="opt-scale-val" for="opt-scale">100%</output>
+              </div>
+              <input id="opt-scale" name="scale" type="range" min="65" max="180" step="5" value="100" />
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-head">
+                <label for="opt-speed">跟手速度</label>
+                <output id="opt-speed-val" for="opt-speed">1.0×</output>
+              </div>
+              <input id="opt-speed" name="speed" type="range" min="50" max="200" step="10" value="100" />
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-head">
+                <label for="opt-opacity">窗口不透明度</label>
+                <output id="opt-opacity-val" for="opt-opacity">100%</output>
+              </div>
+              <input id="opt-opacity" name="opacity" type="range" min="40" max="100" step="5" value="100" />
+            </div>
+          </div>
+
+          <fieldset class="fieldset">
+            <legend>光标落点效果</legend>
+            <div id="marker-group" class="seg-group seg-group--3">
+              <label class="seg-option">
+                <input type="radio" name="cursor-marker" value="none" />
+                <span>关闭</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="cursor-marker" value="click-ring" />
+                <span>点击光环</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="cursor-marker" value="laser-dot" checked />
+                <span>常驻光点</span>
+              </label>
+            </div>
+          </fieldset>
+        </section>
+
+        <!-- Damage Numbers & Sound -->
+        <section class="card" aria-labelledby="sec-feedback">
+          <div class="card-header">
+            <h2 id="sec-feedback">伤害数字与音效</h2>
+            <kbd class="shortcut-badge" title="全局快捷键切换伤害数字模式">Ctrl+Alt+D</kbd>
+          </div>
+
+          <fieldset class="fieldset">
+            <legend>伤害数字飘字</legend>
+            <div id="damage-group" class="seg-group seg-group--4">
+              <label class="seg-option">
+                <input type="radio" name="damage-mode" value="off" checked />
+                <span>关闭</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="damage-mode" value="enraged" />
+                <span>仅强化</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="damage-mode" value="combo" />
+                <span>仅连击</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="damage-mode" value="always" />
+                <span>每次点击</span>
+              </label>
+            </div>
+            <p id="damage-hint" class="helper-text">
+              日常零干扰：左键仅保留头槌动作与轻柔触感，不弹出伤害数字。
+            </p>
+          </fieldset>
+
+          <div class="divider"></div>
+
+          <div class="switch-row">
+            <div class="switch-copy">
+              <label for="opt-sound">合成互动音效</label>
+              <span class="helper-text">轻柔头槌触感与咩咩叫声</span>
+            </div>
+            <input id="opt-sound" class="switch-input" type="checkbox" role="switch" checked />
+          </div>
+
+          <div id="volume-wrap" class="slider-item">
+            <div class="slider-head">
+              <label for="opt-volume">音效音量</label>
+              <output id="opt-volume-val" for="opt-volume">45%</output>
+            </div>
+            <input id="opt-volume" name="volume" type="range" min="0" max="100" step="5" value="45" />
+          </div>
+        </section>
+
+        <!-- Quick Fun Triggers -->
+        <section class="card" aria-labelledby="sec-actions">
+          <div class="card-header">
+            <h2 id="sec-actions">快捷互动</h2>
+          </div>
+          <div class="action-row">
+            <button id="btn-summon-mu" type="button" class="action-chip action-chip--accent">
+              🐿️ 放一只松鼠
+            </button>
+            <button id="btn-calm" type="button" class="action-chip">
+              🔄 团灭重开
+            </button>
+            <button id="btn-baa" type="button" class="action-chip">
+              🐑 咩一声
+            </button>
+          </div>
+        </section>
+
+        <!-- Desktop Behavior -->
+        <section id="sec-desktop-card" class="card" aria-labelledby="sec-desktop">
+          <div class="card-header">
+            <h2 id="sec-desktop">桌面运行</h2>
+          </div>
+
+          <div class="switch-row">
+            <div class="switch-copy">
+              <label for="opt-fullscreen-hide">全屏应用 / 游戏自动隐藏</label>
+              <span class="helper-text">玩游戏或全屏看视频时自动静默让位</span>
+            </div>
+            <input id="opt-fullscreen-hide" class="switch-input" type="checkbox" role="switch" checked />
+          </div>
+
+          <div class="switch-row">
+            <div class="switch-copy">
+              <label for="opt-launch-login">开机自动启动</label>
+              <span class="helper-text">登录 Windows 后自动在托盘启动羊羊</span>
+            </div>
+            <input id="opt-launch-login" class="switch-input" type="checkbox" role="switch" />
+          </div>
+
+          <div class="shortcut-list" aria-label="全局快捷键">
+            <div class="shortcut-row">
+              <span>老板键（一键隐藏 / 恢复）</span>
+              <kbd>Ctrl + Alt + Y</kbd>
+            </div>
+            <div class="shortcut-row">
+              <span>切换伤害数字模式</span>
+              <kbd>Ctrl + Alt + D</kbd>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="bottom-bar">
+        <span class="footer-note">关闭窗口后，羊羊会在系统托盘继续陪伴</span>
+        <div class="footer-actions">
+          <button id="btn-reset" type="button" class="text-btn">恢复默认</button>
+          <button id="btn-quit" type="button" class="text-btn text-btn--danger">退出程序</button>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/ui/settings.ts"></script>
+  </body>
+</html>

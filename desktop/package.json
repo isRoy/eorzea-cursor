@@ -1,0 +1,24 @@
+{
+  "name": "@eorzea-cursor/desktop",
+  "version": "0.2.0",
+  "private": true,
+  "author": "Eorzea Cursor Contributors",
+  "description": "Eorzea Cursor Windows Desktop Overlay (Electron)",
+  "main": "dist/main.js",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start": "tsc && electron .",
+    "pack:win": "tsc && electron-builder --win --dir --config electron-builder.yml",
+    "dist:win": "tsc && electron-builder --win portable --config electron-builder.yml"
+  },
+  "dependencies": {
+    "koffi": "^3.6.0",
+    "uiohook-napi": "^1.5.5"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12",
+    "typescript": "^5.8.0"
+  }
+}

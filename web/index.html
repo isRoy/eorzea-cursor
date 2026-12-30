@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <title>Eorzea Cursor · M6S 零式羊 互动试玩场</title>
+    <link rel="stylesheet" href="./src/ui/styles.css" />
+  </head>
+  <body>
+    <main id="stage" class="stage" aria-label="Eorzea Cursor 互动桌面舞台">
+      <!-- Draggable mock desktop shortcuts for testing drag & click reactions -->
+      <div class="mock-desktop" aria-label="模拟桌面图标区域">
+        <button type="button" class="desk-icon" data-mock-icon style="--x: 32px; --y: 36px">
+          <span class="desk-icon__glyph" aria-hidden="true">📜</span>
+          <span class="desk-icon__label">M6S_动物园守则.txt</span>
+        </button>
+        <button type="button" class="desk-icon" data-mock-icon style="--x: 32px; --y: 136px">
+          <span class="desk-icon__glyph" aria-hidden="true">🛡️</span>
+          <span class="desk-icon__label">ST_减伤排轴.xlsx</span>
+        </button>
+        <button type="button" class="desk-icon" data-mock-icon style="--x: 32px; --y: 236px">
+          <span class="desk-icon__glyph" aria-hidden="true">🌿</span>
+          <span class="desk-icon__label">一撮新鲜牧草</span>
+        </button>
+        <button type="button" class="desk-icon" data-mock-icon style="--x: 32px; --y: 336px">
+          <span class="desk-icon__glyph" aria-hidden="true">⚠️</span>
+          <span class="desk-icon__label">绝本攻略_别看.zip</span>
+        </button>
+      </div>
+
+      <!-- Full-stage companion canvas -->
+      <canvas id="pet-canvas" class="pet-canvas" aria-hidden="true"></canvas>
+
+      <!-- Top-left compact title badge -->
+      <header class="brand-badge" data-ui-control>
+        <div class="brand-badge__title">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <strong>Eorzea Cursor</strong>
+          <span class="brand-tag">M6S 零式羊</span>
+        </div>
+        <div class="brand-badge__status">
+          <span id="status-pill" class="status-pill">待机中</span>
+          <span id="fps-readout" class="fps-readout">60 FPS</span>
+        </div>
+      </header>
+
+      <!-- Floating toggle button when control panel is collapsed -->
+      <button
+        id="panel-expand-btn"
+        type="button"
+        class="panel-expand-btn"
+        data-ui-control
+        aria-label="展开控制面板"
+        hidden
+      >
+        ⚙️ 控制面板
+      </button>
+
+      <!-- Right-side compact interactive control dock -->
+      <aside id="control-panel" class="control-panel" data-ui-control aria-label="角色与互动设置">
+        <div class="panel-head">
+          <div>
+            <h2>动物园控制台</h2>
+            <p class="panel-sub">原创正向引擎 · Web 试玩版</p>
+          </div>
+          <button
+            id="panel-collapse-btn"
+            type="button"
+            class="icon-btn"
+            title="收起面板"
+            aria-label="收起控制面板"
+          >
+            ✕
+          </button>
+        </div>
+
+        <section class="panel-section">
+          <h3>羊羊皮肤</h3>
+          <div id="variant-list" class="variant-grid" role="radiogroup" aria-label="选择羊羊皮肤"></div>
+        </section>
+
+        <section class="panel-section">
+          <h3>M6S 整活触发器</h3>
+          <div class="action-grid">
+            <button id="btn-summon-mu" type="button" class="action-btn action-btn--danger">
+              🐿️ 放一只松鼠 <kbd>M</kbd>
+            </button>
+            <button id="btn-calm" type="button" class="action-btn">
+              🔄 团灭重开 <kbd>C</kbd>
+            </button>
+            <button id="btn-baa" type="button" class="action-btn">
+              🐑 咩一声 <kbd>Space</kbd>
+            </button>
+            <button id="btn-pause" type="button" class="action-btn">
+              ⏸️ 暂停 <kbd>P</kbd>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <div class="slider-row">
+            <label for="sim-volume">模拟系统音量（拖动触发叫声）</label>
+            <output id="sim-volume-val" for="sim-volume">45%</output>
+          </div>
+          <input id="sim-volume" type="range" min="0" max="100" value="45" />
+
+          <div class="slider-row">
+            <label for="opt-scale">体型缩放</label>
+            <output id="opt-scale-val" for="opt-scale">1.00×</output>
+          </div>
+          <input id="opt-scale" type="range" min="70" max="180" value="100" />
+
+          <div class="slider-row">
+            <label for="opt-speed">跟手速度</label>
+            <output id="opt-speed-val" for="opt-speed">1.0×</output>
+          </div>
+          <input id="opt-speed" type="range" min="50" max="200" value="100" />
+        </section>
+
+        <section class="panel-section">
+          <div class="select-row">
+            <label for="opt-cursor-marker">光标落点效果</label>
+            <select id="opt-cursor-marker">
+              <option value="none">关闭</option>
+              <option value="click-ring">点击光环</option>
+              <option value="laser-dot" selected>常驻光点</option>
+            </select>
+          </div>
+
+          <fieldset class="damage-fieldset">
+            <legend>伤害数字飘字</legend>
+            <div class="seg-group" id="opt-damage-mode">
+              <label class="seg-option">
+                <input type="radio" name="damage-mode" value="off" checked />
+                <span>关闭</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="damage-mode" value="enraged" />
+                <span>仅强化</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="damage-mode" value="combo" />
+                <span>仅连击</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="damage-mode" value="always" />
+                <span>每次点击</span>
+              </label>
+            </div>
+            <p id="opt-damage-hint" class="field-hint">日常零干扰：左键仅保留头槌动作与轻柔触感，不弹出伤害数字。</p>
+          </fieldset>
+
+          <div class="toggle-list">
+            <label class="toggle-item">
+              <input id="opt-sound" type="checkbox" checked />
+              <span>程序化合成音效</span>
+            </label>
+            <label class="toggle-item">
+              <input id="opt-hide-cursor" type="checkbox" />
+              <span>舞台隐藏系统原指针</span>
+            </label>
+            <label class="toggle-item">
+              <input id="opt-debug" type="checkbox" />
+              <span>显示 3D 骨骼与速度调试 HUD</span>
+            </label>
+          </div>
+        </section>
+
+        <footer class="panel-footer">
+          <span>非官方免费同人项目 · 角色与引擎 100% 原创</span>
+          <span>© SQUARE ENIX (FFXIV Fan Creation)</span>
+        </footer>
+      </aside>
+
+      <!-- Bottom interaction cheat-sheet -->
+      <div class="hint-bar" data-ui-control>
+        <span><strong>左键</strong> 40w 头槌（连点9次彩蛋）</span>
+        <span><strong>右键</strong> 挑衅（带冷却防刷屏）</span>
+        <span><strong>拖拽图标</strong> 咬住拖行</span>
+        <span><strong>滚轮</strong> 羊毛球翻滚</span>
+        <span><strong>狂甩鼠标</strong> 晕羊</span>
+        <span><strong>静止</strong> 吃草 → 睡觉</span>
+      </div>
+    </main>
+
+    <script type="module" src="./src/ui/playground.ts"></script>
+  </body>
+</html>

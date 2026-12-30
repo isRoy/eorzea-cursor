@@ -1,0 +1,16 @@
+{
+  "name": "eorzea-cursor",
+  "version": "0.2.0",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "description": "FF14-inspired interactive desktop cursor companion (Web Playground + Electron Desktop Overlay)",
+  "scripts": {
+    "dev": "pnpm --filter @eorzea-cursor/web dev",
+    "build": "pnpm --filter @eorzea-cursor/web build && pnpm --filter @eorzea-cursor/desktop build",
+    "typecheck": "pnpm --filter @eorzea-cursor/web typecheck && pnpm --filter @eorzea-cursor/desktop typecheck",
+    "preview": "pnpm --filter @eorzea-cursor/web preview",
+    "desktop:dev": "pnpm --filter @eorzea-cursor/web build && pnpm --filter @eorzea-cursor/desktop start",
+    "desktop:pack": "pnpm --filter @eorzea-cursor/web build && pnpm --filter @eorzea-cursor/desktop pack:win",
+    "desktop:dist": "pnpm --filter @eorzea-cursor/web build && pnpm --filter @eorzea-cursor/desktop dist:win"
+  }
+}

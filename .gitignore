@@ -1,0 +1,10 @@
+node_modules/
+dist/
+web/dist/
+desktop/dist/
+desktop/release/
+desktop/src-tauri/target/
+.DS_Store
+Thumbs.db
+*.log
+.vite/

@@ -1,0 +1,72 @@
+name: Build & Release Windows Desktop App
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Build Windows portable executable
+        run: pnpm desktop:dist
+
+      - name: Package portable ZIP and SHA256
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem "desktop/release/*-win-x64-portable.exe" | Select-Object -First 1
+          if (-not $exe) { throw "Portable exe not found" }
+          $zipName = $exe.Name -replace '\.exe$', '.zip'
+          $stage = Join-Path $env:RUNNER_TEMP "eorzea-zip-stage"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item $exe.FullName -Destination $stage
+          @"
+          Eorzea Cursor (M6S 零式羊) - Windows 便携版
+
+          1. 双击 $($exe.Name) 即可运行（无需安装）。
+          2. 关闭设置窗口后不会退出，羊羊会留在右下角系统托盘继续运行，左键点击托盘图标可重新打开设置。
+          3. 全局快捷键：
+             - Ctrl + Alt + Y：老板键（一键暂停隐藏 / 恢复）
+             - Ctrl + Alt + D：切换伤害数字飘字模式（默认关闭）
+          4. 首次运行若 Windows 提示“已保护你的电脑”，点击“更多信息 → 仍要运行”即可（未购买商业签名证书，代码完全开源可自行构建）。
+
+          开源地址：https://github.com/isRoy/eorzea-cursor
+          "@ | Set-Content -Path (Join-Path $stage "使用说明.txt") -Encoding UTF8
+          $zipPath = Join-Path "desktop/release" $zipName
+          Compress-Archive -Path "$stage\*" -DestinationPath $zipPath -CompressionLevel NoCompression -Force
+          $h1 = (Get-FileHash $exe.FullName -Algorithm SHA256).Hash.ToLower()
+          $h2 = (Get-FileHash $zipPath -Algorithm SHA256).Hash.ToLower()
+          @("$h1  $($exe.Name)", "$h2  $zipName") | Set-Content -Path "desktop/release/SHA256SUMS.txt" -Encoding ASCII
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            desktop/release/*-win-x64-portable.exe
+            desktop/release/*-win-x64-portable.zip
+            desktop/release/SHA256SUMS.txt
