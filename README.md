@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/isRoy/eorzea-cursor/releases/latest"><strong>GitHub 下载</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://wwbho.lanzoum.com/izQDx4l9mzjg"><strong>蓝奏云下载（密码 a89q）</strong></a>
+  <a href="https://wwbho.lanzoum.com/iBoB64l9pm4b"><strong>蓝奏云下载（密码 ayzq）</strong></a>
   &nbsp;·&nbsp;
   <a href="https://isroy.github.io/eorzea-cursor/"><strong>浏览器在线试玩</strong></a>
   &nbsp;·&nbsp;
@@ -25,7 +25,7 @@
 ## 下载（Windows）
 
 - **GitHub Releases（推荐，附 SHA256 校验）**：前往 [Latest Release](https://github.com/isRoy/eorzea-cursor/releases/latest) 下载 `Eorzea-Cursor-*-win-x64-portable.exe`（或 `.zip` 压缩包，约 81 MB），双击即可运行，无需安装。
-- **国内网盘分流（蓝奏云，免登录不限速）**：[点击下载便携压缩包](https://wwbho.lanzoum.com/izQDx4l9mzjg)（提取码：`a89q`，解压后双击 `.exe` 即可运行）。
+- **国内网盘分流（蓝奏云，免登录不限速）**：[点击下载便携压缩包](https://wwbho.lanzoum.com/iBoB64l9pm4b)（提取码：`ayzq`，解压后双击 `.exe` 即可运行）。
 - **免下载在线预览**：直接打开 [GitHub Pages 在线试玩场](https://isroy.github.io/eorzea-cursor/) 即可在网页里先体验动作和手感。
 
 > 首次打开 `.exe` 时若 Windows SmartScreen 提示“已保护你的电脑”，点「更多信息 → 仍要运行」即可。本项目为个人免费开源软件，未购买商业代码签名证书，全部源码公开，也可以按下方步骤自行编译打包。
