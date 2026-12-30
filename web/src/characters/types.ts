@@ -23,6 +23,8 @@ export interface CharacterRuntimeContext {
   cursorMarker: CursorMarkerStyle;
   damageNumberMode: DamageNumberMode;
   showDamageNumbers: boolean;
+  showBubbles: boolean;
+  enableSquirrel: boolean;
   showDebugRig: boolean;
   triggerHop: (vz: number, squash?: number) => void;
   triggerSquash: (amount: number) => void;

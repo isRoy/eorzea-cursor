@@ -215,6 +215,10 @@ export class VfxSystem {
     };
   }
 
+  clearBubble(): void {
+    this.bubble = null;
+  }
+
   summonMu(petX: number, petY: number): void {
     const angle = randRange(0, Math.PI * 2);
     const startDist = 148;
@@ -346,7 +350,14 @@ export class VfxSystem {
     }
   }
 
-  renderOver(ctx: CanvasRenderingContext2D, petX: number, petY: number, scale: number, showDamageNumbers: boolean): void {
+  renderOver(
+    ctx: CanvasRenderingContext2D,
+    petX: number,
+    petY: number,
+    scale: number,
+    showDamageNumbers: boolean,
+    showBubbles = true,
+  ): void {
     // Sparks, steam, grass, Zzz
     for (const p of this.particles) {
       if (p.kind === 'dust' || p.kind === 'ring') continue;
@@ -441,7 +452,7 @@ export class VfxSystem {
     }
 
     // Comic speech bubble above pet
-    if (this.bubble) {
+    if (showBubbles && this.bubble) {
       this.drawSpeechBubble(ctx, petX, petY - 48 * scale, this.bubble);
     }
   }

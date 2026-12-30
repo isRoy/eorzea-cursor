@@ -86,6 +86,8 @@ function bootstrap(): void {
 
   const optDamageModeGroup = mustEl<HTMLDivElement>('opt-damage-mode');
   const optDamageHint = mustEl<HTMLParagraphElement>('opt-damage-hint');
+  const optBubbles = mustEl<HTMLInputElement>('opt-bubbles');
+  const optSquirrel = mustEl<HTMLInputElement>('opt-squirrel');
   const optSound = mustEl<HTMLInputElement>('opt-sound');
   const optHideCursor = mustEl<HTMLInputElement>('opt-hide-cursor');
   const optDebug = mustEl<HTMLInputElement>('opt-debug');
@@ -108,6 +110,8 @@ function bootstrap(): void {
       soundEnabled: true,
       soundVolume: 0.45,
       damageNumberMode: 'off',
+      showBubbles: true,
+      enableSquirrel: true,
       showDebugRig: false,
       cursorMarker: 'laser-dot',
     },
@@ -224,6 +228,15 @@ function bootstrap(): void {
       runner.updateSettings({ damageNumberMode: mode });
       optDamageHint.textContent = getDamageModeHint(mode);
     }
+  });
+
+  optBubbles.addEventListener('change', () => {
+    runner.updateSettings({ showBubbles: optBubbles.checked });
+  });
+
+  optSquirrel.addEventListener('change', () => {
+    runner.updateSettings({ enableSquirrel: optSquirrel.checked });
+    btnSummonMu.disabled = !optSquirrel.checked;
   });
 
   optSound.addEventListener('change', () => {

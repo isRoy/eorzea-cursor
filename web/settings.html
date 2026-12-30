@@ -89,10 +89,10 @@
           </fieldset>
         </section>
 
-        <!-- Damage Numbers & Sound -->
+        <!-- Feedback, Bubbles & Sound -->
         <section class="card" aria-labelledby="sec-feedback">
           <div class="card-header">
-            <h2 id="sec-feedback">伤害数字与音效</h2>
+            <h2 id="sec-feedback">互动反馈与音效</h2>
             <kbd class="shortcut-badge" title="全局快捷键切换伤害数字模式">Ctrl+Alt+D</kbd>
           </div>
 
@@ -120,6 +120,24 @@
               日常零干扰：左键仅保留头槌动作与轻柔触感，不弹出伤害数字。
             </p>
           </fieldset>
+
+          <div class="divider"></div>
+
+          <div class="switch-row">
+            <div class="switch-copy">
+              <label for="opt-bubbles">对话气泡</label>
+              <span class="helper-text">右键台词、拖拽咬住、晕羊等文字气泡（关闭更清爽）</span>
+            </div>
+            <input id="opt-bubbles" class="switch-input" type="checkbox" role="switch" checked />
+          </div>
+
+          <div class="switch-row">
+            <div class="switch-copy">
+              <label for="opt-squirrel">松鼠贴贴彩蛋</label>
+              <span class="helper-text">关闭后狂点鼠标不会招来松鼠与强化状态</span>
+            </div>
+            <input id="opt-squirrel" class="switch-input" type="checkbox" role="switch" checked />
+          </div>
 
           <div class="divider"></div>
 
@@ -194,7 +212,7 @@
       </main>
 
       <footer class="bottom-bar">
-        <span class="footer-note">关闭窗口后，羊羊会在系统托盘继续陪伴</span>
+        <span class="footer-note">v0.3.0 · 关闭窗口后羊羊会在托盘继续陪伴</span>
         <div class="footer-actions">
           <button id="btn-reset" type="button" class="text-btn">恢复默认</button>
           <button id="btn-quit" type="button" class="text-btn text-btn--danger">退出程序</button>

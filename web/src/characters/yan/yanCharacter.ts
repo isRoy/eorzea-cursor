@@ -132,7 +132,7 @@ export class YanCharacter implements CharacterSpec {
       }
     }
 
-    if (sm.state === 'drag' && sm.stateTime > 0.45 && this.dragBubbleCooldown <= 0) {
+    if (r.showBubbles && sm.state === 'drag' && sm.stateTime > 0.45 && this.dragBubbleCooldown <= 0) {
       this.dragBubbleCooldown = 6.0;
       vfx.setBubble('咬住了，不松口，咩', 1.8);
     }
@@ -211,8 +211,8 @@ export class YanCharacter implements CharacterSpec {
     }
     audio.playHeadbutt(tier);
 
-    // Only deliberate rapid-spam clicking (9+ clicks in ~2s, with 25s cooldown) auto-triggers Mu cameo
-    if (clickCombo >= 9 && this.muAutoCooldown <= 0 && !vfx.mu.active && !enraged) {
+    // Only deliberate rapid-spam clicking (9+ clicks in ~2s, with 25s cooldown) auto-triggers squirrel cameo
+    if (r.enableSquirrel && clickCombo >= 9 && this.muAutoCooldown <= 0 && !vfx.mu.active && !enraged) {
       this.muAutoCooldown = 25;
       this.onSpecialAction(r, 'summon_mu');
     }
@@ -224,7 +224,7 @@ export class YanCharacter implements CharacterSpec {
     r.triggerHop(125, 0.18);
     vfx.spawnImpact(physics.x, physics.y - 18 * r.scale, '#62c4ff', false);
     // Light cooldown prevents double-click flicker while ensuring every intentional right-click shows a bubble
-    if (this.provokeBubbleCooldown <= 0) {
+    if (r.showBubbles && this.provokeBubbleCooldown <= 0) {
       this.provokeBubbleCooldown = 1.6;
       let idx = Math.floor(Math.random() * PROVOKE_LINES.length);
       if (idx === this.lastProvokeLineIdx && PROVOKE_LINES.length > 1) {
@@ -244,34 +244,45 @@ export class YanCharacter implements CharacterSpec {
 
   onDizzy(r: CharacterRuntimeContext): void {
     r.triggerHop(130, -0.2);
-    r.vfx.setBubble('转晕了… 咩…', 1.9);
+    if (r.showBubbles) {
+      r.vfx.setBubble('转晕了… 咩…', 1.9);
+    }
     r.audio.playDizzy();
   }
 
   onVolumeChange(r: CharacterRuntimeContext, _level: number, _delta: number, muted: boolean): void {
     const enraged = r.sm.enrageRemaining > 0;
     if (muted) {
-      r.vfx.setBubble('变安静了…', 1.5);
+      if (r.showBubbles) r.vfx.setBubble('变安静了…', 1.5);
       return;
     }
     r.triggerHop(125, 0.18);
-    r.vfx.setBubble(enraged ? '咩♪（现在很有精神）' : '咩~♪', 1.5, enraged);
+    if (r.showBubbles) {
+      r.vfx.setBubble(enraged ? '咩♪（现在很有精神）' : '咩~♪', 1.5, enraged);
+    }
     r.audio.playBaa(enraged);
   }
 
   onSpecialAction(r: CharacterRuntimeContext, action: string): void {
     if (action === 'summon_mu') {
+      if (!r.enableSquirrel) return;
       r.vfx.summonMu(r.physics.x, r.physics.y);
-      r.vfx.setBubble('咦，有小松鼠过来了♪', 2.0, false);
+      if (r.showBubbles) {
+        r.vfx.setBubble('咦，有小松鼠过来了♪', 2.0, false);
+      }
       r.audio.playTetherAlert();
     } else if (action === 'calm_yan' || action === 'wipe_reset') {
       r.vfx.dismissMu();
       r.calmDown();
-      r.vfx.setBubble('咦，大家又要重开一把吗？咩~', 2.2);
+      if (r.showBubbles) {
+        r.vfx.setBubble('咦，大家又要重开一把吗？咩~', 2.2);
+      }
       r.audio.playBaa(false);
     } else if (action === 'baa') {
       r.triggerHop(135, 0.2);
-      r.vfx.setBubble(r.sm.enrageRemaining > 0 ? '咩♪' : '咩~', 1.6, r.sm.enrageRemaining > 0);
+      if (r.showBubbles) {
+        r.vfx.setBubble(r.sm.enrageRemaining > 0 ? '咩♪' : '咩~', 1.6, r.sm.enrageRemaining > 0);
+      }
       r.audio.playBaa(r.sm.enrageRemaining > 0);
     }
   }

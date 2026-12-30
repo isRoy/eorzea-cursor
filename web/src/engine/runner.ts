@@ -109,6 +109,13 @@ export class CompanionRunner {
     if (this.settings.damageNumberMode === 'off') {
       this.vfx.clearDamageTexts();
     }
+    if (!this.settings.showBubbles) {
+      this.vfx.clearBubble();
+    }
+    if (!this.settings.enableSquirrel) {
+      this.vfx.dismissMu();
+      this.sm.calmDown();
+    }
     if (this.settings.cursorMarker === 'none') {
       this.clickRings.length = 0;
     }
@@ -159,6 +166,8 @@ export class CompanionRunner {
       cursorMarker: this.settings.cursorMarker,
       damageNumberMode: this.settings.damageNumberMode,
       showDamageNumbers: this.settings.damageNumberMode !== 'off',
+      showBubbles: this.settings.showBubbles,
+      enableSquirrel: this.settings.enableSquirrel,
       showDebugRig: this.settings.showDebugRig,
       triggerHop: (vz, sq) => this.physics.impulseHop(vz, sq),
       triggerSquash: (amt) => this.physics.impulseSquash(amt),
@@ -246,7 +255,9 @@ export class CompanionRunner {
     if (ev.type === 'special') {
       this.audio.unlock();
       if (ev.action === 'toast' && typeof ev.payload?.text === 'string') {
-        this.vfx.setBubble(ev.payload.text, 1.8, Boolean(ev.payload.urgent));
+        if (this.settings.showBubbles) {
+          this.vfx.setBubble(ev.payload.text, 1.8, Boolean(ev.payload.urgent));
+        }
         return;
       }
       this.character.onSpecialAction(this.makeRuntimeContext(0.016), ev.action, ev.payload);
@@ -314,11 +325,14 @@ export class CompanionRunner {
     this.character.onUpdate(rtCtx);
 
     this.vfx.update(dt, this.physics.state.x, this.physics.state.y, () => {
+      if (!this.settings.enableSquirrel) return;
       // M6S squirrel tether -> [Damage Up] buff (auto-recovers after ~10s for comfortable long-term desktop use, or reset immediately via 团灭重开)
       this.sinceLastClick = 0;
       this.sm.triggerEnrage(10.0);
       this.physics.impulseHop(165, -0.24);
-      this.vfx.setBubble('和小松鼠贴贴好开心♪', 2.2, true);
+      if (this.settings.showBubbles) {
+        this.vfx.setBubble('和小松鼠贴贴好开心♪', 2.2, true);
+      }
       this.audio.playBaa(false);
     });
 
@@ -352,6 +366,7 @@ export class CompanionRunner {
       this.physics.state.y - 16 * this.settings.scale,
       this.settings.scale,
       this.settings.damageNumberMode !== 'off',
+      this.settings.showBubbles,
     );
 
     // Optional cursor feedback (none / click-ring / laser-dot)

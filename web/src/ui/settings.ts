@@ -128,6 +128,8 @@ async function bootstrapSettings(): Promise<void> {
   const damageGroup = mustEl<HTMLDivElement>('damage-group');
   const damageHint = mustEl<HTMLParagraphElement>('damage-hint');
 
+  const optBubbles = mustEl<HTMLInputElement>('opt-bubbles');
+  const optSquirrel = mustEl<HTMLInputElement>('opt-squirrel');
   const optSound = mustEl<HTMLInputElement>('opt-sound');
   const optVolume = mustEl<HTMLInputElement>('opt-volume');
   const optVolumeVal = mustEl<HTMLOutputElement>('opt-volume-val');
@@ -226,6 +228,13 @@ async function bootstrapSettings(): Promise<void> {
     if (damageInput) damageInput.checked = true;
     damageHint.textContent = getDamageModeHint(s.damageNumberMode);
 
+    optBubbles.checked = s.showBubbles;
+    optBubbles.setAttribute('aria-checked', String(s.showBubbles));
+
+    optSquirrel.checked = s.enableSquirrel;
+    optSquirrel.setAttribute('aria-checked', String(s.enableSquirrel));
+    btnSummonMu.disabled = !s.enableSquirrel;
+
     optSound.checked = s.soundEnabled;
     optSound.setAttribute('aria-checked', String(s.soundEnabled));
     volumeWrap.classList.toggle('is-disabled', !s.soundEnabled);
@@ -293,6 +302,14 @@ async function bootstrapSettings(): Promise<void> {
       damageHint.textContent = getDamageModeHint(target.value);
       void patchSettings({ damageNumberMode: target.value });
     }
+  });
+
+  optBubbles.addEventListener('change', () => {
+    void patchSettings({ showBubbles: optBubbles.checked });
+  });
+
+  optSquirrel.addEventListener('change', () => {
+    void patchSettings({ enableSquirrel: optSquirrel.checked });
   });
 
   optSound.addEventListener('change', () => {

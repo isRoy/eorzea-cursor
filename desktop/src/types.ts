@@ -32,6 +32,8 @@ export interface DesktopAppSettings {
   soundVolume: number;
   damageNumberMode: DamageNumberMode;
   showDamageNumbers: boolean;
+  showBubbles: boolean;
+  enableSquirrel: boolean;
   showDebugRig: boolean;
   cursorMarker: CursorMarkerStyle;
   paused: boolean;
@@ -49,6 +51,8 @@ export const DEFAULT_DESKTOP_SETTINGS: DesktopAppSettings = {
   soundVolume: 0.45,
   damageNumberMode: 'off',
   showDamageNumbers: false,
+  showBubbles: true,
+  enableSquirrel: true,
   showDebugRig: false,
   cursorMarker: 'laser-dot',
   paused: false,
@@ -137,6 +141,9 @@ export function sanitizeSettings(
         : base.soundVolume,
     damageNumberMode,
     showDamageNumbers: damageNumberMode !== 'off',
+    showBubbles: typeof patch.showBubbles === 'boolean' ? patch.showBubbles : base.showBubbles,
+    enableSquirrel:
+      typeof patch.enableSquirrel === 'boolean' ? patch.enableSquirrel : base.enableSquirrel,
     showDebugRig: false,
     cursorMarker,
     paused: typeof patch.paused === 'boolean' ? patch.paused : base.paused,

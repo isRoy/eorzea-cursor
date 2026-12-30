@@ -138,8 +138,17 @@ function syncOverlayDisplay(display: Display): void {
   activeDisplayId = display.id;
   overlayBounds = getOverlayBoundsForDisplay(display);
   if (overlayWin && !overlayWin.isDestroyed()) {
+    // Double setBounds avoids Electron's single-pass mixed-DPI sizing quirk on Windows multi-monitor switches
+    overlayWin.setBounds(overlayBounds, false);
     overlayWin.setBounds(overlayBounds, false);
     overlayWin.setAlwaysOnTop(true, 'screen-saver');
+    dispatchHostEvent({
+      type: 'resize',
+      width: overlayBounds.width,
+      height: overlayBounds.height,
+      dpr: Math.min(display.scaleFactor || 1, 2.5),
+      timestamp: performance.now(),
+    });
   }
 }
 
@@ -376,6 +385,18 @@ function rebuildTrayMenu(): void {
       submenu: skinSubmenu,
     },
     {
+      label: '对话气泡',
+      type: 'checkbox',
+      checked: s.showBubbles,
+      click: (item) => updateSettings({ showBubbles: item.checked }),
+    },
+    {
+      label: '松鼠贴贴彩蛋',
+      type: 'checkbox',
+      checked: s.enableSquirrel,
+      click: (item) => updateSettings({ enableSquirrel: item.checked }),
+    },
+    {
       label: '合成音效',
       type: 'checkbox',
       checked: s.soundEnabled,
@@ -384,6 +405,7 @@ function rebuildTrayMenu(): void {
     { type: 'separator' },
     {
       label: '放一只松鼠（贴贴强化）',
+      enabled: s.enableSquirrel,
       click: () => sendSpecialAction('summon_mu'),
     },
     {

@@ -556,6 +556,12 @@ input[type='range'] {
   border-color: var(--danger);
 }
 
+.action-chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
 /* Shortcuts */
 .shortcut-list {
   display: flex;

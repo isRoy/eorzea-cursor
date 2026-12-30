@@ -1,6 +1,6 @@
 {
   "name": "@eorzea-cursor/desktop",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "author": "Eorzea Cursor Contributors",
   "description": "Eorzea Cursor Windows Desktop Overlay (Electron)",

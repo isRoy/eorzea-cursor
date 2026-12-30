@@ -83,6 +83,8 @@ export interface RunnerSettings {
   damageNumberMode: DamageNumberMode;
   /** Legacy alias kept synced with damageNumberMode !== 'off' */
   showDamageNumbers: boolean;
+  showBubbles: boolean;
+  enableSquirrel: boolean;
   showDebugRig: boolean;
   cursorMarker: CursorMarkerStyle;
   paused: boolean;
@@ -105,6 +107,8 @@ export const DEFAULT_RUNNER_SETTINGS: RunnerSettings = {
   soundVolume: 0.45,
   damageNumberMode: 'off',
   showDamageNumbers: false,
+  showBubbles: true,
+  enableSquirrel: true,
   showDebugRig: false,
   cursorMarker: 'laser-dot',
   paused: false,

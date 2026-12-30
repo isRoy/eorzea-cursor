@@ -446,6 +446,12 @@ body {
   background: color-mix(in srgb, var(--danger) 22%, var(--surface-strong));
 }
 
+.action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  scale: 1;
+}
+
 .action-btn kbd {
   font-family: ui-monospace, Consolas, monospace;
   font-size: 10px;
