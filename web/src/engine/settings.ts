@@ -31,7 +31,7 @@ export const DAMAGE_MODE_OPTIONS: readonly DamageModeOption[] = [
     id: 'enraged',
     label: '仅强化',
     shortLabel: '仅强化',
-    hint: '平时安静，仅在松鼠贴贴获得【伤害提高】或连点彩蛋时蹦出百万暴击飘字。',
+    hint: '平时安静，仅在松鼠贴贴获得【伤害提高】或快速连点时蹦出百万暴击飘字。',
   },
   {
     id: 'combo',

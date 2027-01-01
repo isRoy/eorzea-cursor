@@ -44,7 +44,7 @@ const STATE_LABELS: Record<PetStateName, string> = {
 };
 
 const SHORT_SKIN_NAMES: Record<string, string> = {
-  classic: '经典零式羊',
+  classic: '经典羊',
   sugar: '糖糖绘本羊',
   roast: '狂暴烤全羊',
 };

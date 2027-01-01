@@ -31,7 +31,7 @@ export interface YanPalette {
 export const YAN_VARIANTS: readonly CharacterVariant[] = [
   {
     id: 'classic',
-    name: '经典零式羊 (M6S)',
+    name: '经典羊',
     description: '深棕大头 + 暗酒红节角 + 金黄绒毛短腿，还原游戏本尊',
     swatch: '#e3b73b',
   },

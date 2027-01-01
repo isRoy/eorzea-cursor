@@ -69,7 +69,7 @@ export const DAMAGE_MODE_CYCLE: readonly DamageNumberMode[] = [
 
 export const DAMAGE_MODE_LABELS: Record<DamageNumberMode, string> = {
   off: '关闭',
-  enraged: '仅强化与彩蛋',
+  enraged: '仅强化',
   combo: '仅连击与强化',
   always: '每次点击',
 };

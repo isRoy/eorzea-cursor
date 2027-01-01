@@ -56,7 +56,7 @@ interface DrawLayer {
 
 export class YanCharacter implements CharacterSpec {
   readonly id = 'yan';
-  readonly name = 'M6S 零式羊 (Yan)';
+  readonly name = '羊 (Yan)';
   readonly subtitle = '大头呆萌大眼小羊 · 平A 40万物理大爹';
   readonly followOffset = 36;
   readonly hopGait = true;

@@ -353,7 +353,7 @@ function rebuildTrayMenu(): void {
   }));
 
   const skinSubmenu: MenuItemConstructorOptions[] = [
-    { id: 'classic', label: '经典零式羊 (M6S)' },
+    { id: 'classic', label: '经典羊' },
     { id: 'sugar', label: '糖糖绘本羊' },
     { id: 'roast', label: '狂暴烤全羊' },
   ].map((skin) => ({
@@ -391,7 +391,7 @@ function rebuildTrayMenu(): void {
       click: (item) => updateSettings({ showBubbles: item.checked }),
     },
     {
-      label: '松鼠贴贴彩蛋',
+      label: '松鼠贴贴',
       type: 'checkbox',
       checked: s.enableSquirrel,
       click: (item) => updateSettings({ enableSquirrel: item.checked }),
@@ -440,7 +440,7 @@ function rebuildTrayMenu(): void {
   tray.setToolTip(
     s.paused
       ? 'Eorzea Cursor · 已暂停（点击打开设置）'
-      : `Eorzea Cursor · M6S 零式羊（伤害飘字：${DAMAGE_MODE_LABELS[s.damageNumberMode]}）`,
+      : `Eorzea Cursor · 羊（伤害飘字：${DAMAGE_MODE_LABELS[s.damageNumberMode]}）`,
   );
 }
 
